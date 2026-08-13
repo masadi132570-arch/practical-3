@@ -1,36 +1,42 @@
 #include <iostream>
-#include <vector>
-void heapify(std::vector<int>& arr, int n, int i) {
-    int largest = i;         
+void maxHeapify(int arr[], int heapSize, int i) {
+    int largest = i;          
     int left = 2 * i + 1;    
-    int right = 2 * i + 2;
-    if (left < n && arr[left] > arr[largest]) {
+    int right = 2 * i + 2;   
+    if (left < heapSize && arr[left] > arr[largest]) {
         largest = left;
     }
-    if (right < n && arr[right] > arr[largest]) {
+    if (right < heapSize && arr[right] > arr[largest]) {
         largest = right;
     }
     if (largest != i) {
         std::swap(arr[i], arr[largest]);
-        heapify(arr, n, largest);
+        maxHeapify(arr, heapSize, largest);
     }
 }
-void heapSort(std::vector<int>& arr) {
-    int n = arr.size();
+void heapSort(int arr[], int n) {
     for (int i = n / 2 - 1; i >= 0; i--) {
-        heapify(arr, n, i);
+        maxHeapify(arr, n, i);
     }
     for (int i = n - 1; i > 0; i--) {
         std::swap(arr[0], arr[i]);
-        heapify(arr, i, 0);
+        maxHeapify(arr, i, 0);
     }
+}
+void printArray(int arr[], int n) {
+    for (int i = 0; i < n; i++) {
+        std::cout << arr[i] << " ";
+    }
+    std::cout << "\n";
 }
 int main() {
-    std::vector<int> data = {12, 11, 13, 5, 6, 7};
-    heapSort(data);
-    std::cout << "Sorted array: ";
-    for (int num : data) {
-        std::cout << num << " ";
-    }
+    int data[] = {12, 11, 13, 5, 6, 7};
+    int n = sizeof(data) / sizeof(data[0]); 
+    std::cout << "Original array: ";
+    printArray(data, n);
+    heapSort(data, n);
+    std::cout << "Sorted array:   ";
+    printArray(data, n);
     return 0;
 }
+
